@@ -2,7 +2,8 @@ import json
 import os
 from triangle_utils import is_valid_triangle, triangle_area, get_message
 
-DATA_FILE = "MyData"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_FILE = os.path.join(BASE_DIR, "MyData")
 
 def load_data():
     """Спроба завантажити дані з файлу. Повертає (sides1, sides2, lang) або None."""
@@ -21,7 +22,7 @@ def load_data():
         if not (is_valid_triangle(*sides1) and is_valid_triangle(*sides2)):
             return None
         return sides1, sides2, lang
-    except (json.JSONDecodeError, KeyError, TypeError):
+    except (OSError, json.JSONDecodeError, KeyError, TypeError):
         return None
 
 def save_data(sides1, sides2, lang):
